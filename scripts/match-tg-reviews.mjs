@@ -60,6 +60,9 @@ function maskAuthor(author, isSensitive) {
   if (!author || author.trim() === "" || author === "undefined") {
     return "Пациент из сообщества";
   }
+  if (isSensitive) {
+    return "Пациент";
+  }
   return sanitizeAuthor(author);
 }
 

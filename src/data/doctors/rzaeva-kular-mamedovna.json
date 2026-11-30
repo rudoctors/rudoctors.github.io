@@ -25,11 +25,19 @@
   ],
   "contacts": {
     "phone": "+381 655 737 777",
-    "email": null,
+    "appointmentUrl": "https://n1222091.alteg.io/company/1167832/personal/select-master/master-info/1167832/2839848?o=",
     "website": "https://citilab.rs/ru/doctors/rzaeva",
-    "appointmentUrl": "https://n1222091.alteg.io/company/1167832/personal/select-master/master-info/1167832/2839848?o="
+    "email": null
   },
   "reviews": [
+    {
+      "id": "tg-221005",
+      "author": "I",
+      "date": "2026-11-28",
+      "rating": 0,
+      "text": "#кардиолог  в СИТИЛАБ #Белград,\n\nРзаева Кулар Мамедовна.\n\nОт души рекомендую доктора: внимательная, компетентная, с опытом и сразу видно, что с большим сердцем).\nОсмотр и консультация стоит 7000 динар, осмотр+ ЭКГ стоит 9'000 динар.",
+      "source": "https://t.me/vrachivserbii/221005"
+    },
     {
       "id": "tg-194468",
       "author": "Dasha",
@@ -70,7 +78,7 @@
     "google-sheets",
     "t.me/vrachivserbii"
   ],
-  "updatedAt": "2026-11-26",
+  "updatedAt": "2026-11-30",
   "bio": "Документы: Временная лицензия",
   "specializationText": "Кардиолог"
 }

@@ -45,8 +45,17 @@
     "telegram": "https://t.me/Smileon_belgrade_bot",
     "website": "https://smileon.rs"
   },
-  "reviews": [],
+  "reviews": [
+    {
+      "id": "tg-220608",
+      "author": "Kim",
+      "date": "2026-11-25",
+      "rating": 0,
+      "text": "Лечил зубы у Игоря и Дарьи Голубец в стоматологии Smile On - профессионалы своего дела",
+      "source": "https://t.me/vrachivserbii/220608"
+    }
+  ],
   "source": "Telegram: https://t.me/vrachivserbii/202675",
   "createdAt": "2026-10-31",
-  "updatedAt": "2026-10-31"
+  "updatedAt": "2026-11-26"
 }

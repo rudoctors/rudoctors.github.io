@@ -10,16 +10,22 @@
   "formats": [
     "offline"
   ],
-  "bio": "Стоматолог; WeSmile, Novi Beograd",
+  "bio": "Стоматолог-ортопед, владелец клиники We Smile в Новом Белграде. Ортопедия (коронки, виниры, вкладки, протезы), имплантация Straumann, цифровая стоматология без слепков.",
   "education": [],
   "workplaces": [
     {
-      "clinic": "WeSmile",
-      "address": "Novi Beograd",
-      "city": "Belgrade"
+      "clinic": "We Smile",
+      "address": "Bulevar Zorana Đinđića 125, Novi Beograd",
+      "city": "Belgrade",
+      "district": "Novi Beograd",
+      "url": "https://wesmile.rs/ru"
     }
   ],
-  "contacts": {},
+  "contacts": {
+    "phone": "+381656133311",
+    "telegram": "https://t.me/wesmilebg",
+    "website": "https://wesmile.rs/ru"
+  },
   "reviews": [
     {
       "id": "tg-90252",

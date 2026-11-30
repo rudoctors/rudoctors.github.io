@@ -38,6 +38,14 @@
   },
   "reviews": [
     {
+      "id": "tg-221302",
+      "author": "Victor",
+      "date": "2026-11-30",
+      "rating": 0,
+      "text": "Сегодня ходил на приём к Останиной Юлии (ЛОР) в AlfaMedStar, очень приятный и внимательный специалист, рекомендую)",
+      "source": "https://t.me/vrachivserbii/221302"
+    },
+    {
       "id": "tg-220385",
       "author": "Katya",
       "date": "2026-11-24",
@@ -257,5 +265,5 @@
     "serbia.alfamedstar.com",
     "citilab.rs"
   ],
-  "updatedAt": "2026-11-26"
+  "updatedAt": "2026-11-30"
 }

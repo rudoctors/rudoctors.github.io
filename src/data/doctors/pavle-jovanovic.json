@@ -1,0 +1,62 @@
+{
+  "slug": "pavle-jovanovic",
+  "name": "Pavle Jovanović",
+  "nameRu": "Павле Йованович",
+  "origin": "rs",
+  "specializations": [
+    "dentist",
+    "dental_surgeon"
+  ],
+  "specializationText": "Стоматолог, хирург-имплантолог",
+  "city": "Belgrade",
+  "district": "Vračar",
+  "languages": [
+    "sr",
+    "en"
+  ],
+  "formats": [
+    "offline"
+  ],
+  "bio": "Специалист по дентальной имплантологии, хирургической стоматологии и протезированию в клинике Dental House Vračar (Белград). Удаление сложных зубов мудрости, лечение корневых каналов, установка имплантов. Приём и консультации на сербском и английском языках.",
+  "education": [],
+  "workplaces": [
+    {
+      "clinic": "Dental House Vračar",
+      "city": "Belgrade",
+      "district": "Vračar",
+      "address": "Golsvordijeva 14, Beograd",
+      "url": "https://www.dentalhousevracar.com/"
+    }
+  ],
+  "contacts": {
+    "phone": "+381606840500",
+    "website": "https://www.dentalhousevracar.com/"
+  },
+  "reviews": [
+    {
+      "id": "tg-220617",
+      "author": "Nikita",
+      "date": "2026-11-25",
+      "rating": 0,
+      "text": "Несколько раз ходил в стоматологию Dental House Vračar к докторам Павле и Елене, всё понравилось! Приятные специалисты, вызывают доверие. Всё прозрачно объясняют на английском. Пролечили достаточно сложные каналы (в зубах мудрости)",
+      "source": "https://t.me/vrachivserbii/220617"
+    },
+    {
+      "id": "tg-220799",
+      "author": "Tony",
+      "date": "2026-11-26",
+      "rating": 0,
+      "text": "Dental House Vracar. Хочу оставить отзыв о докторе Павле - несколько раз обращались к нему с проблемными зубами (удаление сложных Зубов мудрости) - все прошло отлично, весь мед. состав очень приветлив и дружелюбен, работают быстро, учитывая пожелания и внимательны к состоянию в момент лечения (анестезия, боли, реакции). Жена максимально боялась удалять сразу 2 зуба, но сделали все настолько оперативно и безболезненно, что она даже не упала в обморок (обычно падает, в 99% случаев). Очень рекомендую!",
+      "source": "https://t.me/vrachivserbii/220799"
+    }
+  ],
+  "hidden": false,
+  "featured": false,
+  "sources": [
+    "https://www.dentalhousevracar.com/",
+    "https://t.me/vrachivserbii/220617",
+    "https://t.me/vrachivserbii/220799"
+  ],
+  "photo": "https://www.dentalhousevracar.com/images/webp/dr-pavle.webp",
+  "updatedAt": "2026-11-26"
+}
