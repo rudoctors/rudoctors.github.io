@@ -9,6 +9,9 @@
  */
 import fs from "node:fs";
 import path from "node:path";
+import { getThinClusterPaths, isIndexableCluster, normalizeCitySlug } from "../src/lib/cluster-eligibility.mjs";
+
+const thinClusterPaths = getThinClusterPaths(process.cwd());
 
 const args = process.argv.slice(2);
 const isDryRun = args.includes("--dry-run");
@@ -72,31 +75,27 @@ if (urls.size === 0 || isClustersOnly) {
     urls.add(`https://${host}/specialties/`);
     urls.add(`https://${host}/doctors/`);
 
-    const citySlug = (city) =>
-      String(city || "")
-        .toLowerCase()
-        .normalize("NFD")
-        .replace(/[̀-ͯ]/g, "")
-        .replace(/[^a-z0-9]+/g, "-")
-        .replace(/^-+|-+$/g, "");
-
-    const pairs = new Set();
+    const pairs = new Map();
     for (const f of files) {
       try {
         const d = JSON.parse(fs.readFileSync(path.join(dataDir, f), "utf8"));
         if (d.hidden || !d.city) continue;
-        const cSlug = citySlug(d.city);
+        const cSlug = normalizeCitySlug(d.city);
         urls.add(`https://${host}/cities/${cSlug}/`);
         for (const s of d.specializations || []) {
           if (!s || !s.trim()) continue;
           const cleanSpec = s.trim();
-          pairs.add(`${cSlug}/${cleanSpec}`);
+          const pairKey = `${cSlug}/${cleanSpec}`;
+          pairs.set(pairKey, (pairs.get(pairKey) || 0) + 1);
         }
       } catch {}
     }
 
-    for (const p of pairs) {
-      urls.add(`https://${host}/cities/${p}/`);
+    for (const [p, count] of pairs.entries()) {
+      const [cSlug, cleanSpec] = p.split("/");
+      if (isIndexableCluster(cSlug, cleanSpec, count)) {
+        urls.add(`https://${host}/cities/${p}/`);
+      }
     }
   }
 }
@@ -106,18 +105,34 @@ if (urls.size === 0) {
   process.exit(1);
 }
 
-// Separate cluster & home URLs to give them first priority in chunking
-const allUrls = [...urls];
-const priorityUrls = allUrls.filter(
-  (u) => u === `https://${host}/` || u.includes("/cities/") || u.includes("/specialties/")
-);
-const regularUrls = allUrls.filter((u) => !priorityUrls.includes(u));
+const filteredUrls = [...urls].filter((u) => {
+  try {
+    return !thinClusterPaths.has(new URL(u).pathname);
+  } catch {
+    return true;
+  }
+});
+
+const clusterRank = (u) => {
+  if (u === `https://${host}/`) return 0;
+  if (u.includes("/cities/belgrade/")) return 1;
+  if (u.includes("/cities/novi-sad/")) return 2;
+  if (u.includes("/specialties/") || u.includes("/guides/")) return 3;
+  if (u.includes("/cities/")) return 4;
+  return 5;
+};
+
+// Separate cluster & home URLs to give Belgrade/Novi Sad first priority in chunking
+const priorityUrls = filteredUrls
+  .filter((u) => clusterRank(u) <= 4)
+  .sort((a, b) => clusterRank(a) - clusterRank(b) || a.localeCompare(b));
+const regularUrls = filteredUrls.filter((u) => clusterRank(u) === 5);
 const orderedUrls = isClustersOnly ? priorityUrls : [...priorityUrls, ...regularUrls];
 
 console.log(`IndexNow configuration:`);
 console.log(`- Host: ${host}`);
-console.log(`- Key: ${key}`);
-console.log(`- Key location: https://${host}/${keyFile}`);
+console.log(`- Key: configured (redacted)`);
+console.log(`- Key file: published at the site root`);
 console.log(`- Total URLs to submit: ${orderedUrls.length} (${priorityUrls.length} priority cluster/regional URLs)`);
 
 if (isDryRun) {

@@ -3,7 +3,7 @@ import Layout from "../../../layouts/Layout.astro";
 import DoctorCard from "../../../components/DoctorCard.astro";
 import { publicDoctors, specLabel } from "../../../lib/doctors";
 import { citySlug, cityLabel, SITE, SCHEMA_IDS, plural } from "../../../lib/site";
-import { getClusterData } from "../../../lib/clusters";
+import { getClusterData, isIndexableCluster } from "../../../lib/clusters";
 
 export function getStaticPaths() {
   const doctors = publicDoctors();
@@ -52,8 +52,9 @@ const visibleDoctors = doctors.slice(0, PAGE_SIZE);
 const hasMore = doctors.length > PAGE_SIZE;
 
 const cluster = getClusterData(cSlug, specialty);
+const indexable = isIndexableCluster(cSlug, specialty, doctors.length);
 
-// Другие популярные специальности в этом городе
+// Другие популярные индексируемые специальности в этом городе
 const otherSpecs = [...new Set(allCityDocs.flatMap((d) => d.specializations))]
   .filter((s) => s !== specialty)
   .map((s) => ({
@@ -61,8 +62,9 @@ const otherSpecs = [...new Set(allCityDocs.flatMap((d) => d.specializations))]
     label: specLabel(s),
     n: allCityDocs.filter((d) => d.specializations.includes(s)).length,
   }))
+  .filter((s) => isIndexableCluster(cSlug, s.k, s.n))
   .sort((a, b) => b.n - a.n)
-  .slice(0, 6);
+  .slice(0, 18);
 
 const pageCanonical = `${SITE.url}/cities/${cSlug}/${specialty}/`;
 const pageTitle = cluster
@@ -135,6 +137,7 @@ if (cluster?.faq && cluster.faq.length > 0) {
 <Layout
   title={pageTitle}
   description={pageDesc}
+  robotsContent={indexable ? undefined : "noindex, follow"}
   jsonLd={jsonLd}
   breadcrumbs={[
     { name: "Главная", path: "/" },

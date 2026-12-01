@@ -1,4 +1,5 @@
 import { getSpecialtyBlueprint } from "./specialty-blueprints";
+export { isIndexableCluster } from "./cluster-eligibility.mjs";
 
 export interface EmergencyFacility {
   name: string;

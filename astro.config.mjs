@@ -2,6 +2,9 @@
 import { defineConfig } from "astro/config";
 import tailwindcss from "@tailwindcss/vite";
 import sitemap from "@astrojs/sitemap";
+import { getThinClusterPaths } from "./src/lib/cluster-eligibility.mjs";
+
+const thinClusterPaths = getThinClusterPaths(process.cwd());
 
 // https://astro.build/config
 export default defineConfig({
@@ -40,12 +43,23 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
-      filter: (page) =>
-        !page.includes("/admin/") &&
-        !page.includes("/leave-review") &&
-        !page.includes("/add-doctor") &&
-        !page.includes("/packages") &&
-        !page.includes("/data/"),
+      filter: (page) => {
+        if (
+          page.includes("/admin/") ||
+          page.includes("/leave-review") ||
+          page.includes("/add-doctor") ||
+          page.includes("/packages") ||
+          page.includes("/data/")
+        ) {
+          return false;
+        }
+        try {
+          const pathname = new URL(page).pathname;
+          return !thinClusterPaths.has(pathname);
+        } catch {
+          return true;
+        }
+      },
     }),
   ],
   vite: {

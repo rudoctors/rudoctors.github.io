@@ -4,6 +4,7 @@ import DoctorCard from "../../components/DoctorCard.astro";
 import { allCities, publicDoctors, specLabel } from "../../lib/doctors";
 import { citySlug, cityLabel, SITE, SCHEMA_IDS, plural } from "../../lib/site";
 import { cityIn, cityLoc } from "../../lib/specialty-blueprints";
+import { isIndexableCluster } from "../../lib/clusters";
 import cityIntros from "../../data/city-intros.json";
 
 export function getStaticPaths() {
@@ -33,8 +34,8 @@ const hasMore = doctors.length > PAGE_SIZE;
 
 const specCounts = [...new Set(doctors.flatMap((d) => d.specializations))]
   .map((k) => ({ k, label: specLabel(k), n: doctors.filter((d) => d.specializations.includes(k)).length }))
-  .sort((a, b) => b.n - a.n)
-  .slice(0, 14);
+  .filter((s) => isIndexableCluster(cSlug, s.k, s.n))
+  .sort((a, b) => b.n - a.n);
 
 const introsMap = cityIntros as Record<string, string>;
 const intro =
