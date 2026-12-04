@@ -27,10 +27,10 @@
   ],
   "contacts": {
     "phone": "+381 65 573 7777",
-    "email": null,
-    "telegram": "https://t.me/dr_Oksana_pediatr",
+    "appointmentUrl": "https://n1317608.alteg.io/company/1167832/personal/select-services?o=m3140892",
     "website": "https://citilab.rs/ru",
-    "appointmentUrl": "https://n1317608.alteg.io/company/1167832/personal/select-services?o=m3140892"
+    "email": null,
+    "telegram": "https://t.me/dr_Oksana_pediatr"
   },
   "reviews": [],
   "hidden": false,
@@ -40,5 +40,5 @@
     "t.me/vrachivserbii",
     "google-sheets"
   ],
-  "updatedAt": "2026-11-30"
+  "updatedAt": "2026-12-04"
 }
