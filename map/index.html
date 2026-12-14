@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v7.3.4"><meta name="google-site-verification" content="od8PTNpX3EwB1eK7vjlpEAYKrfkwkxFKHj0X-Y4csXc"><meta name="msvalidate.01" content="1CC5E361F44A0F7863DFA7032DCEDF99"><meta name="yandex-verification" content="f1eaaac704e0e2fb"><meta name="yandex-verification" content="34f2d436e17f1a11"><meta name="mitgo-verification" content="1a868a55-35f8-4564-98ae-c80a1ae06976"><title>Интерактивная карта клиник и дежурных аптек Сербии — поиск «Где я», больницы 24/7 и Дом здравља · Rudoctors</title><meta name="description" content="Интерактивная карта медицинских учреждений и дежурных аптек 24/7 Сербии: поиск ближайших клиник «Где я», районные поликлиники (Дом здравља), круглосуточные больницы, ночные аптеки Белграда, Нови-Сада и Ниша, частные медцентры и врачи RuDoctors."><link rel="canonical" href="https://rudoctors.com/map/"><link rel="alternate" hreflang="ru" href="https://rudoctors.com/map/"><link rel="alternate" hreflang="x-default" href="https://rudoctors.com/map/"><meta name="referrer" content="strict-origin-when-cross-origin"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://plausible.io https://cloud.umami.is https://mc.yandex.ru https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; frame-src 'self' https://challenges.cloudflare.com; img-src 'self' data: https: https://mc.yandex.ru; font-src 'self'; connect-src 'self' https://challenges.cloudflare.com https://plausible.io https://cloud.umami.is https://api.github.com https://mc.yandex.ru https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://script.google.com https://script.googleusercontent.com https://rudoctors-relay.deno.dev; base-uri 'self'; form-action 'self' https://github.com https://script.google.com"><meta name="robots" content="index, follow, max-image-preview:large"><script>
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v7.5.1"><meta name="google-site-verification" content="od8PTNpX3EwB1eK7vjlpEAYKrfkwkxFKHj0X-Y4csXc"><meta name="msvalidate.01" content="1CC5E361F44A0F7863DFA7032DCEDF99"><meta name="yandex-verification" content="f1eaaac704e0e2fb"><meta name="yandex-verification" content="34f2d436e17f1a11"><meta name="mitgo-verification" content="1a868a55-35f8-4564-98ae-c80a1ae06976"><title>Интерактивная карта клиник и дежурных аптек Сербии — поиск «Где я», больницы 24/7 и Дом здравља · Rudoctors</title><meta name="description" content="Интерактивная карта медицинских учреждений и дежурных аптек 24/7 Сербии: поиск ближайших клиник «Где я», районные поликлиники (Дом здравља), круглосуточные больницы, ночные аптеки Белграда, Нови-Сада и Ниша, частные медцентры и врачи RuDoctors."><link rel="canonical" href="https://rudoctors.com/map/"><link rel="alternate" hreflang="ru" href="https://rudoctors.com/map/"><link rel="alternate" hreflang="x-default" href="https://rudoctors.com/map/"><meta name="referrer" content="strict-origin-when-cross-origin"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://plausible.io https://cloud.umami.is https://mc.yandex.ru https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; frame-src 'self' https://challenges.cloudflare.com; img-src 'self' data: https: https://mc.yandex.ru; font-src 'self'; connect-src 'self' https://challenges.cloudflare.com https://plausible.io https://cloud.umami.is https://mc.yandex.ru https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://rudoctors-relay.deno.dev; base-uri 'self'; form-action 'self'"><meta name="robots" content="index, follow, max-image-preview:large"><script>
             (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
             m[i].l=1*new Date();
             for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
@@ -118,7 +118,7 @@
         banner.classList.add("bg-blue-50", "border-blue-200", "text-blue-900");
       }
 
-      msgEl.innerHTML = message;
+      msgEl.textContent = message;
       banner.classList.remove("hidden");
     }
 
@@ -180,6 +180,11 @@
       });
     }
 
+    function escapeMarkup(value) {
+      return String(value ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
+    }
+
     function createPopupContent(point) {
       const color = CATEGORY_COLORS[point.category] || "#2563eb";
       const catLabel = CATEGORY_LABELS[point.category] || "Клиника";
@@ -203,17 +208,17 @@
           .slice(0, 3)
           .map(
             (d) => `
-            <a href="/doctors/${d.slug}/" class="flex items-center gap-2 p-1.5 rounded-lg hover:bg-slate-50 transition-colors group">
+            <a href="/doctors/${encodeURIComponent(d.slug)}/" class="flex items-center gap-2 p-1.5 rounded-lg hover:bg-slate-50 transition-colors group">
               <div class="w-8 h-8 rounded-full bg-brand-100 text-brand-700 flex items-center justify-center text-xs font-bold shrink-0 overflow-hidden">
                 ${
-                  d.photo
-                    ? `<img src="${d.photo}" alt="${d.name}" class="w-full h-full object-cover" />`
-                    : `<span>${d.name[0] || "Д"}</span>`
+                  d.photo && /^(?:https:\/\/|\/(?!\/))/i.test(d.photo)
+                    ? `<img src="${escapeMarkup(d.photo)}" alt="${escapeMarkup(d.name)}" class="w-full h-full object-cover" />`
+                    : `<span>${escapeMarkup(d.name[0] || "Д")}</span>`
                 }
               </div>
               <div class="min-w-0 flex-1">
-                <div class="text-xs font-semibold text-slate-800 group-hover:text-brand-600 truncate">${d.name}</div>
-                <div class="text-[11px] text-slate-500 truncate">${d.specializationText || "Врач"}</div>
+                <div class="text-xs font-semibold text-slate-800 group-hover:text-brand-600 truncate">${escapeMarkup(d.name)}</div>
+                <div class="text-[11px] text-slate-500 truncate">${escapeMarkup(d.specializationText || "Врач")}</div>
               </div>
               ${
                 d.ratingAverage > 0
@@ -245,13 +250,13 @@
       }
 
       const phoneBtn = point.phone
-        ? `<a href="tel:${point.phone}" class="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-xs">
+        ? `<a href="tel:${escapeMarkup(point.phone)}" class="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-xs">
             📞 Позвонить
           </a>`
         : "";
 
-      const webBtn = point.website
-        ? `<a href="${point.website}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium">
+      const webBtn = /^https?:\/\//i.test(point.website || '')
+        ? `<a href="${escapeMarkup(point.website)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium">
             Сайт ↗
           </a>`
         : "";
@@ -283,18 +288,18 @@
             ${distanceBadge}
           </div>
 
-          <h3 class="text-sm font-bold text-slate-900 leading-snug mt-1">${point.name}</h3>
+          <h3 class="text-sm font-bold text-slate-900 leading-snug mt-1">${escapeMarkup(point.name)}</h3>
           
           <div class="mt-1.5 text-xs text-slate-600 flex items-start gap-1">
             <span class="shrink-0 text-slate-400">📍</span>
-            <span>${point.address}${point.district ? ` (${point.district})` : ""}</span>
+            <span>${escapeMarkup(point.address)}${point.district ? ` (${escapeMarkup(point.district)})` : ""}</span>
           </div>
 
           ${domZdravljaNotice}
           ${pharmacyNotice}
 
           <div class="mt-3 flex items-center gap-2 flex-wrap">
-            <a href="${routeUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold shadow-xs">
+            <a href="${escapeMarkup(routeUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold shadow-xs">
               Маршрут ↗
             </a>
             ${phoneBtn}
@@ -346,14 +351,14 @@
           const doctorsBadge =
             p.doctorsCount > 0
               ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800 text-[11px] font-semibold border border-emerald-200">
-                  👨‍⚕️ ${p.doctorsCount} ${p.doctorsCount === 1 ? "врач" : p.doctorsCount < 5 ? "врача" : "врачей"}
+                  👨‍⚕️ ${escapeMarkup(p.doctorsCount)} ${p.doctorsCount === 1 ? "врач" : p.doctorsCount < 5 ? "врача" : "врачей"}
                 </span>`
               : "";
 
           return `
             <div
               class="clinic-card-item p-4 rounded-xl border border-slate-200 bg-white hover:border-brand-500 hover:shadow-md transition-all cursor-pointer"
-              data-id="${p.id}"
+              data-id="${escapeMarkup(p.id)}"
             >
               <div class="flex items-start justify-between gap-2">
                 <div class="flex items-center gap-2 flex-wrap">
@@ -366,10 +371,10 @@
                 ${doctorsBadge}
               </div>
 
-              <h4 class="text-sm font-bold text-slate-900 mt-2 leading-snug">${p.name}</h4>
+              <h4 class="text-sm font-bold text-slate-900 mt-2 leading-snug">${escapeMarkup(p.name)}</h4>
               <p class="text-xs text-slate-600 mt-1 flex items-start gap-1">
                 <span class="text-slate-400 shrink-0">📍</span>
-                <span>${p.address}${p.district ? ` • <strong class="text-slate-700">${p.district}</strong>` : ""}</span>
+                <span>${escapeMarkup(p.address)}${p.district ? ` • <strong class="text-slate-700">${escapeMarkup(p.district)}</strong>` : ""}</span>
               </p>
 
               <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-xs">
@@ -378,7 +383,7 @@
                 </span>
                 ${
                   p.phone
-                    ? `<span class="text-slate-500 font-mono text-[11px]">${p.phone}</span>`
+                    ? `<span class="text-slate-500 font-mono text-[11px]">${escapeMarkup(p.phone)}</span>`
                     : ""
                 }
               </div>
@@ -631,7 +636,7 @@
           if (closest.distanceToCityKm > 200) {
             // User is far from Serbia (>200 km)
             showGeoBanner(
-              `📍 Вы находитесь вне Сербии (~${Math.round(closest.distanceToCityKm)} км). Карта центрирована на <strong>${closest.city}</strong>, клиники отсортированы по удалённости от вашей позиции.`,
+              `📍 Вы находитесь вне Сербии (~${Math.round(closest.distanceToCityKm)} км). Карта центрирована на ${closest.city}, клиники отсортированы по удалённости от вашей позиции.`,
               "warning"
             );
             // Center on closest Serbian city
@@ -1096,4 +1101,4 @@
       init();
     }
   })();
-</script><!-- Explanatory Guide Section --><div class="mt-12 pt-8 border-t border-slate-200 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 text-sm"><div class="card p-5"><div class="w-9 h-9 rounded-xl bg-cyan-100 text-cyan-800 flex items-center justify-center text-lg mb-3">🏛️</div><h3 class="font-bold text-slate-900 text-base">Дом здравља</h3><p class="mt-2 text-xs text-slate-600 leading-relaxed">Первичная государственная помощь по месту проживания: выбор терапевта (izabrani lekar), вакцинация, базовая диагностика по полису RFZO (или платно через кассу) и дежурные врачи в выходные дни.</p></div><div class="card p-5"><div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-900 flex items-center justify-center text-lg mb-3">💊</div><h3 class="font-bold text-slate-900 text-base">Дежурные аптеки 24/7</h3><p class="mt-2 text-xs text-slate-600 leading-relaxed">Круглосуточные дежурные филиалы «Апотека Београд» (Теразие, Немањина, Нови Београд, Земун) и аптеки в Нови-Саде и Нише. Отпуск рецептурных медикаментов по рецептам врачей.</p><a href="/guides/apteki-retsepty-serbia/" class="mt-3 inline-block text-xs font-semibold text-brand-700 hover:underline">Гид по аптекам и рецептам →</a></div><div class="card p-5"><div class="w-9 h-9 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center text-lg mb-3">🚨</div><h3 class="font-bold text-slate-900 text-base">Стационары и КБЦ 24/7</h3><p class="mt-2 text-xs text-slate-600 leading-relaxed">Экстренная хирургия и терапия: Ургентный центр (UKCS), Военно-медицинская академия (ВМА), КБЦ Др Драгиша Мишовић, КБЦ Звездара и КБЦ Земун, принимающие пациентов круглосуточно.</p></div><div class="card p-5"><div class="w-9 h-9 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center text-lg mb-3">👶</div><h3 class="font-bold text-slate-900 text-base">Детская неотложка</h3><p class="mt-2 text-xs text-slate-600 leading-relaxed">Для детей 24/7 открыты Университетская клиника в Тиршовой (UDK Tiršova) и Институт матери и ребенка. Главный акушерский стационар и роддом Белграда — ГАК Народни Фронт.</p></div><div class="card p-5 sm:col-span-2 lg:col-span-1"><div class="w-9 h-9 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center text-lg mb-3">🏥</div><h3 class="font-bold text-slate-900 text-base">Частные центры</h3><p class="mt-2 text-xs text-slate-600 leading-relaxed">Ведущие частные сети (MediGroup, Euromedic, Bel Medic, Vizim) и профильные ординации. В карточке филиала отображаются русскоязычные специалисты каталога RuDoctors.</p></div></div></div></main><footer class="mt-16 border-t border-slate-200 bg-white"><div class="mx-auto max-w-6xl px-4 py-10 grid gap-8 md:grid-cols-3"><div><div class="flex items-center gap-2 font-extrabold text-lg"><span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-brand-600 text-white text-xs">R</span>Rudoctors</div><p class="mt-3 text-sm text-slate-500 leading-relaxed">Рейтинг и отзывы на русскоязычных врачей в Сербии. Помогаем сообществу выбирать врача осознанно.</p><p class="mt-3 text-xs text-slate-400">Материалы сайта не заменяют очную консультацию врача.</p></div><div><div class="text-sm font-semibold text-slate-900 mb-3">Разделы</div><ul class="space-y-2 text-sm text-slate-600"><li><a class="hover:text-brand-700" href="/doctors/">Каталог врачей</a></li><li><a class="hover:text-brand-700 font-medium text-brand-700" href="/doctors/serbian/">🇷🇸 Сербские врачи</a></li><li><a class="hover:text-brand-700" href="/specialties/">Специальности</a></li><li><a class="hover:text-brand-700" href="/cities/">Города</a></li><li><a class="hover:text-brand-700" href="/map/">Карта клиник</a></li><li><a class="hover:text-brand-700" href="/guides/">Гайды по медицине</a></li><li><a class="hover:text-brand-700" href="/faq/">Вопросы и ответы</a></li><li><a class="hover:text-brand-700" href="/leave-review/" rel="nofollow">Оставить отзыв</a></li><li><a class="hover:text-brand-700" href="/add-doctor/" rel="nofollow">Добавить врача</a></li><li><a class="hover:text-brand-700" href="/about/">О проекте</a></li><li><a class="hover:text-brand-700" href="/contacts/">Контакты</a></li><li><a class="hover:text-brand-700" href="/privacy/">Конфиденциальность</a></li><li><a class="hover:text-brand-700" href="/terms/">Условия использования</a></li></ul></div><div><div class="text-sm font-semibold text-slate-900 mb-3">Сообщество и поддержка</div><p class="text-sm text-slate-600 mb-3">Независимый чат «Медицина в Сербии»</p><div class="flex flex-col gap-2"><a href="https://t.me/vrachivserbii" target="_blank" rel="noopener noreferrer" class="btn-primary text-center">Чат @vrachivserbii</a><a href="https://t.me/balkandunav" target="_blank" rel="noopener noreferrer" class="btn-secondary text-xs text-center !py-2">Поддержка: @balkandunav</a></div><p class="mt-6 text-xs text-slate-400">© 2026 Rudoctors</p></div></div></footer></body><script type="module" src="/_astro/Layout.astro_astro_type_script_index_0_lang.f3SFWAwe.js"></script></html>
+</script><!-- Explanatory Guide Section --><div class="mt-12 pt-8 border-t border-slate-200 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 text-sm"><div class="card p-5"><div class="w-9 h-9 rounded-xl bg-cyan-100 text-cyan-800 flex items-center justify-center text-lg mb-3">🏛️</div><h3 class="font-bold text-slate-900 text-base">Дом здравља</h3><p class="mt-2 text-xs text-slate-600 leading-relaxed">Первичная государственная помощь по месту проживания: выбор терапевта (izabrani lekar), вакцинация, базовая диагностика по полису RFZO (или платно через кассу) и дежурные врачи в выходные дни.</p></div><div class="card p-5"><div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-900 flex items-center justify-center text-lg mb-3">💊</div><h3 class="font-bold text-slate-900 text-base">Дежурные аптеки 24/7</h3><p class="mt-2 text-xs text-slate-600 leading-relaxed">Круглосуточные дежурные филиалы «Апотека Београд» (Теразие, Немањина, Нови Београд, Земун) и аптеки в Нови-Саде и Нише. Отпуск рецептурных медикаментов по рецептам врачей.</p><a href="/guides/apteki-retsepty-serbia/" class="mt-3 inline-block text-xs font-semibold text-brand-700 hover:underline">Гид по аптекам и рецептам →</a></div><div class="card p-5"><div class="w-9 h-9 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center text-lg mb-3">🚨</div><h3 class="font-bold text-slate-900 text-base">Стационары и КБЦ 24/7</h3><p class="mt-2 text-xs text-slate-600 leading-relaxed">Экстренная хирургия и терапия: Ургентный центр (UKCS), Военно-медицинская академия (ВМА), КБЦ Др Драгиша Мишовић, КБЦ Звездара и КБЦ Земун, принимающие пациентов круглосуточно.</p></div><div class="card p-5"><div class="w-9 h-9 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center text-lg mb-3">👶</div><h3 class="font-bold text-slate-900 text-base">Детская неотложка</h3><p class="mt-2 text-xs text-slate-600 leading-relaxed">Для детей 24/7 открыты Университетская клиника в Тиршовой (UDK Tiršova) и Институт матери и ребенка. Главный акушерский стационар и роддом Белграда — ГАК Народни Фронт.</p></div><div class="card p-5 sm:col-span-2 lg:col-span-1"><div class="w-9 h-9 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center text-lg mb-3">🏥</div><h3 class="font-bold text-slate-900 text-base">Частные центры</h3><p class="mt-2 text-xs text-slate-600 leading-relaxed">Ведущие частные сети (MediGroup, Euromedic, Bel Medic, Vizim) и профильные ординации. В карточке филиала отображаются русскоязычные специалисты каталога RuDoctors.</p></div></div></div></main><footer class="mt-16 border-t border-slate-200 bg-white"><div class="mx-auto max-w-6xl px-4 py-10 grid gap-8 md:grid-cols-3"><div><div class="flex items-center gap-2 font-extrabold text-lg"><span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-brand-600 text-white text-xs">R</span>Rudoctors</div><p class="mt-3 text-sm text-slate-500 leading-relaxed">Рейтинг и отзывы на русскоязычных врачей в Сербии. Помогаем сообществу выбирать врача осознанно.</p><p class="mt-3 text-xs text-slate-600">Сведения каталога предоставляются «как есть». Уточняйте условия приёма у врача или в клинике. Материалы сайта не заменяют консультацию врача.</p></div><div><div class="text-sm font-semibold text-slate-900 mb-3">Разделы</div><ul class="space-y-2 text-sm text-slate-600"><li><a class="hover:text-brand-700" href="/doctors/">Каталог врачей</a></li><li><a class="hover:text-brand-700 font-medium text-brand-700" href="/doctors/serbian/">🇷🇸 Сербские врачи</a></li><li><a class="hover:text-brand-700" href="/specialties/">Специальности</a></li><li><a class="hover:text-brand-700" href="/cities/">Города</a></li><li><a class="hover:text-brand-700" href="/map/">Карта клиник</a></li><li><a class="hover:text-brand-700" href="/guides/">Гайды по медицине</a></li><li><a class="hover:text-brand-700" href="/faq/">Вопросы и ответы</a></li><li><a class="hover:text-brand-700" href="/leave-review/" rel="nofollow">Оставить отзыв</a></li><li><a class="hover:text-brand-700" href="/add-doctor/" rel="nofollow">Добавить врача</a></li><li><a class="hover:text-brand-700" href="/about/">О проекте</a></li><li><a class="hover:text-brand-700" href="/contacts/">Контакты</a></li><li><a class="hover:text-brand-700" href="/privacy/">Конфиденциальность</a></li><li><a class="hover:text-brand-700" href="/terms/">Условия использования</a></li></ul></div><div><div class="text-sm font-semibold text-slate-900 mb-3">Сообщество и поддержка</div><p class="text-sm text-slate-600 mb-3">Независимый чат «Медицина в Сербии»</p><div class="flex flex-col gap-2"><a href="https://t.me/vrachivserbii" target="_blank" rel="noopener noreferrer" class="btn-primary text-center">Чат @vrachivserbii</a><a href="https://t.me/balkandunav" target="_blank" rel="noopener noreferrer" class="btn-secondary text-xs text-center !py-2">Поддержка: @balkandunav</a></div><p class="mt-6 text-xs text-slate-400">© 2026 Rudoctors</p></div></div></footer></body><script type="module" src="/_astro/Layout.astro_astro_type_script_index_0_lang.BUKFZ8-C.js"></script></html>
