@@ -1,0 +1,1 @@
+import{t as e}from"./analytics.AXbuavTn.js";document.body.dataset.noAnalytics!==`true`&&e();
