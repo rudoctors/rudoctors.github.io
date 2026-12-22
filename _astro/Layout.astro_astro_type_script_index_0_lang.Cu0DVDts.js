@@ -1,0 +1,1 @@
+import{t as e}from"./analytics.BaBOSR_4.js";document.body.dataset.noAnalytics!==`true`&&e();
