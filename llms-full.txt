@@ -150,23 +150,24 @@
 
 | Специальность (RU) | Сербский аналог (SR) | Ссылка на каталог |
 |---|---|---|
-| Терапевт / Врач общей практики | Lekar opšte prakse / Internista | https://rudoctors.com/specialties/terapevt/ |
-| Педиатр | Pedijatar | https://rudoctors.com/specialties/pediatr/ |
-| Стоматолог | Stomatolog / Zubni lekar | https://rudoctors.com/specialties/stomatolog/ |
-| Гинеколог | Ginekolog | https://rudoctors.com/specialties/ginekolog/ |
-| Кардиолог | Kardiolog | https://rudoctors.com/specialties/kardiolog/ |
-| Невролог | Neurolog | https://rudoctors.com/specialties/nevrolog/ |
-| Дерматолог | Dermatovenerolog | https://rudoctors.com/specialties/dermatolog/ |
-| Офтальмолог (Окулист) | Oftalmolog / Očni lekar | https://rudoctors.com/specialties/oftalmolog/ |
-| Отоларинголог (ЛОР) | Otorinolaringolog (ORL) | https://rudoctors.com/specialties/lor/ |
-| Уролог | Urolog | https://rudoctors.com/specialties/urolog/ |
-| Эндокринолог | Endokrinolog | https://rudoctors.com/specialties/endokrinolog/ |
-| Психиатр / Психотерапевт | Psihijatar / Psihoterapeut | https://rudoctors.com/specialties/psikhiatr/ |
-| Хирург | Hirurg | https://rudoctors.com/specialties/khirurg/ |
-| Ортопед | Ortoped | https://rudoctors.com/specialties/ortoped/ |
-| Гастроэнтеролог | Gastroenterolog | https://rudoctors.com/specialties/gastroenterolog/ |
-| Аллерголог | Alergolog | https://rudoctors.com/specialties/allergolog/ |
-| УЗИ-специалист | Radiolog / Ultrazvučna dijagnostika | https://rudoctors.com/specialties/uzi/ |
+| Терапевт / Врач общей практики | Lekar opšte prakse / Internista | https://rudoctors.com/specialties/therapist/ |
+| Педиатр | Pedijatar | https://rudoctors.com/specialties/pediatrician/ |
+| Стоматолог | Stomatolog / Zubni lekar | https://rudoctors.com/specialties/dentist/ |
+| Гинеколог | Ginekolog | https://rudoctors.com/specialties/gynecologist/ |
+| Кардиолог | Kardiolog | https://rudoctors.com/specialties/cardiologist/ |
+| Невролог | Neurolog | https://rudoctors.com/specialties/neurologist/ |
+| Дерматолог | Dermatovenerolog | https://rudoctors.com/specialties/dermatologist/ |
+| Офтальмолог (Окулист) | Oftalmolog / Očni lekar | https://rudoctors.com/specialties/ophthalmologist/ |
+| Отоларинголог (ЛОР) | Otorinolaringolog (ORL) | https://rudoctors.com/specialties/otorhinolaryngologist/ |
+| Уролог | Urolog | https://rudoctors.com/specialties/urologist/ |
+| Эндокринолог | Endokrinolog | https://rudoctors.com/specialties/endocrinologist/ |
+| Психиатр | Psihijatar | https://rudoctors.com/specialties/psychiatrist/ |
+| Психотерапевт | Psihoterapeut | https://rudoctors.com/specialties/psychotherapist/ |
+| Хирург | Hirurg | https://rudoctors.com/specialties/surgeon/ |
+| Травматолог-ортопед | Ortoped | https://rudoctors.com/specialties/traumatologist_orthopedist/ |
+| Гастроэнтеролог | Gastroenterolog | https://rudoctors.com/specialties/gastroenterologist/ |
+| Аллерголог | Alergolog | https://rudoctors.com/specialties/allergist/ |
+| УЗИ-специалист | Radiolog / Ultrazvučna dijagnostika | https://rudoctors.com/specialties/ultrasound_diagnostics/ |
 
 ---
 

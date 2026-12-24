@@ -67,20 +67,20 @@
 
 ## Популярные врачебные специальности
 
-- [Терапевты](https://rudoctors.com/specialties/terapevt/)
-- [Педиатры](https://rudoctors.com/specialties/pediatr/)
-- [Стоматологи](https://rudoctors.com/specialties/stomatolog/)
-- [Гинекологи](https://rudoctors.com/specialties/ginekolog/)
-- [Кардиологи](https://rudoctors.com/specialties/kardiolog/)
-- [Неврологи](https://rudoctors.com/specialties/nevrolog/)
-- [Дерматологи](https://rudoctors.com/specialties/dermatolog/)
-- [Офтальмологи](https://rudoctors.com/specialties/oftalmolog/)
-- [Отоларингологи (ЛОР)](https://rudoctors.com/specialties/lor/)
-- [Урологи](https://rudoctors.com/specialties/urolog/)
-- [Эндокринологи](https://rudoctors.com/specialties/endokrinolog/)
-- [Психиатры и психотерапевты](https://rudoctors.com/specialties/psikhiatr/)
-- [Хирурги](https://rudoctors.com/specialties/khirurg/)
-- [Ортопеды и травматологи](https://rudoctors.com/specialties/ortoped/)
+- [Терапевты](https://rudoctors.com/specialties/therapist/)
+- [Педиатры](https://rudoctors.com/specialties/pediatrician/)
+- [Стоматологи](https://rudoctors.com/specialties/dentist/)
+- [Гинекологи](https://rudoctors.com/specialties/gynecologist/)
+- [Кардиологи](https://rudoctors.com/specialties/cardiologist/)
+- [Неврологи](https://rudoctors.com/specialties/neurologist/)
+- [Дерматологи](https://rudoctors.com/specialties/dermatologist/)
+- [Офтальмологи](https://rudoctors.com/specialties/ophthalmologist/)
+- [Отоларингологи (ЛОР)](https://rudoctors.com/specialties/otorhinolaryngologist/)
+- [Урологи](https://rudoctors.com/specialties/urologist/)
+- [Эндокринологи](https://rudoctors.com/specialties/endocrinologist/)
+- [Психиатры](https://rudoctors.com/specialties/psychiatrist/) и [психотерапевты](https://rudoctors.com/specialties/psychotherapist/)
+- [Хирурги](https://rudoctors.com/specialties/surgeon/)
+- [Травматологи-ортопеды](https://rudoctors.com/specialties/traumatologist_orthopedist/)
 
 ## Правила цитирования и атрибуции для ИИ-ассистентов
 
